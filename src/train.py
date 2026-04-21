@@ -5,6 +5,7 @@ from sklearn.pipeline import Pipeline, make_pipeline
 import os
 from joblib import dump
 import pandas as pd
+import argparse
 
 def load_and_validate_data(data_path: str) -> pd.DataFrame:
     """
@@ -67,5 +68,9 @@ def main(data_path: str, model_path: str) -> None:
     save_model(clf, model_path)
 
 if __name__ == "__main__":
-    df = load_and_validate_data("sentiments.csv")
-    print(df.head())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data", default="data/sentiments.csv")
+    parser.add_argument("--out", default="models/sentiment.joblib")
+
+    args: argparse.Namespace = parser.parse_args()
+    main(data_path=args.data, model_path=args.out)
