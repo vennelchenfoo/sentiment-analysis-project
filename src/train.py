@@ -21,7 +21,10 @@ def split_data(
     df: pd.DataFrame,
 ) -> tuple[pd.Series, pd.Series, pd.Series, pd.Series]:
     """
-    Splits the DataFrame into training and testing sets.
+    Splits the dataset into training and testing sets.
+
+    Uses a stratified split when possible to preserve the label distribution.
+    Falls back to a regualt split if stratification is not possible.
     """
     try:
         # Stratified split is preferred
@@ -37,7 +40,9 @@ def split_data(
 
 def train_model(X_train: pd.Series, y_train: pd.Series) -> Pipeline:
     """
-    Builds and trains a classification pipeline.
+    Builds and trains a text classification pipeline.
+
+    The pipeline uses TF-IDF vectorization and Logistig Regression.
     """
     clf_pipeline = make_pipeline(
         TfidfVectorizer(min_df=1, ngram_range=(1, 2)),
@@ -48,7 +53,9 @@ def train_model(X_train: pd.Series, y_train: pd.Series) -> Pipeline:
 
 def save_model(model: Pipeline, model_path: str) -> None:
     """
-    Saves the trained model to a file.
+    Saves the trained model to the specified output path.
+
+    Creates the target directory if it does not already exist.
     """
     os.makedirs(os.path.dirname(model_path), exist_ok=True)
     dump(model, model_path)
@@ -56,7 +63,9 @@ def save_model(model: Pipeline, model_path: str) -> None:
 
 def main(data_path: str, model_path: str) -> None:
     """
-    Main workflow to load, train, evaluate, and save the model.
+    Runs the full training workflow.
+
+    Loads the dataser, splits in into train and test sets, trains the model, evaluates it, and saves the trained model to disk.
     """
     df = load_and_validate_data(data_path)
     X_train, X_test, y_train, y_test = split_data(df)
