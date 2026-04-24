@@ -1,12 +1,13 @@
-from sklearn.model_selection import train_test_split
 import argparse
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline, make_pipeline
 import os
+
 from joblib import dump
 import pandas as pd
-import argparse
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline, make_pipeline
+
 
 def load_and_validate_data(data_path: str) -> pd.DataFrame:
     """
